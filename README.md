@@ -1,5 +1,8 @@
 # 🍔 Food Store
 
+> **Proyecto en equipo.** Trabajo de Programación 4 en la UTN hecho entre cuatro compañeros; el historial conserva la autoría de cada commit.
+> **Mi parte (Emiliano Rojo):** al comienzo del proyecto reorganicé el backend en módulos por dominio, ajusté productos y categorías al diagrama UML y adapté las pantallas de productos.
+
 Sistema de gestión de pedidos de comida full-stack con pagos online, WebSocket en tiempo real y gestión de imágenes.
 
 **Stack**: React 18 + TypeScript + Vite + Tailwind CSS + Zustand + TanStack Query + FastAPI + SQLModel + PostgreSQL + MercadoPago + Cloudinary + WebSocket nativo
