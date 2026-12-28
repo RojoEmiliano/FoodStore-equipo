@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingCart, Check } from 'lucide-react';
 import type { Producto } from '../types';
 import { useCarritoStore } from '../store/carritoStore';
@@ -16,6 +16,14 @@ export default function ProductoCard({ producto }: Props) {
   const isAuthenticated = user !== null;
   const isStaff = useAuthStore((s) => s.isStaff());
   const [added, setAdded] = useState(false);
+  const navigate = useNavigate();
+  const puedeIngresar = !isAuthenticated && producto.disponible && producto.stock_disponible > 0;
+
+  const handleIngresar = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigate('/login');
+  };
 
   const enCarrito = items
     .filter((i) => i.producto_id === producto.id)
@@ -82,13 +90,15 @@ export default function ProductoCard({ producto }: Props) {
           ${Number(producto.precio_final).toLocaleString('es-AR')}
         </p>
         <button
-          onClick={canAdd ? handleAgregar : undefined}
-          disabled={!canAdd}
+          onClick={canAdd ? handleAgregar : puedeIngresar ? handleIngresar : undefined}
+          disabled={!canAdd && !puedeIngresar}
           className={`mt-1 w-full flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-medium transition-colors ${
             added
               ? 'bg-green-500 text-white'
               : canAdd
               ? 'bg-orange-500 hover:bg-orange-600 text-white'
+              : puedeIngresar
+              ? 'bg-orange-50 hover:bg-orange-100 text-orange-700'
               : 'bg-slate-100 text-slate-400 cursor-default'
           }`}
         >

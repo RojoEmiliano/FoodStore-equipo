@@ -193,3 +193,34 @@ def test_mis_pedidos_prohibido_para_admin(client, seed_data):
     _login_admin(client)
     resp = client.get("/api/v1/pedidos/mis-pedidos")
     assert resp.status_code == 403
+
+
+# ─── Detalle ─────────────────────────────────────────────────────────────────
+
+def test_detalle_pedido_incluye_direccion_de_entrega(client, seed_data):
+    _login_cliente(client)
+    direccion = client.post(
+        "/api/v1/direcciones/", json={"linea1": "Mitre 10", "ciudad": "Mendoza"}
+    ).json()
+    pedido = client.post(
+        "/api/v1/pedidos/",
+        json={
+            "forma_pago_codigo": "MERCADOPAGO",
+            "direccion_id": direccion["id"],
+            "items": [{"producto_id": seed_data["producto_id"], "cantidad": 1}],
+        },
+    ).json()
+
+    resp = client.get(f"/api/v1/pedidos/{pedido['id']}")
+
+    assert resp.status_code == 200, resp.text
+    assert resp.json()["direccion"]["linea1"] == "Mitre 10"
+
+
+def test_fechas_indican_que_son_utc(client, seed_data):
+    """Sin zona horaria, el navegador las toma como hora local y las corre 3 horas."""
+    _login_cliente(client)
+    pedido = _crear_pedido_efectivo(client, seed_data["producto_id"]).json()
+    detalle = client.get(f"/api/v1/pedidos/{pedido['id']}").json()
+    assert detalle["created_at"].endswith("Z")
+    assert detalle["historial"][0]["created_at"].endswith("Z")

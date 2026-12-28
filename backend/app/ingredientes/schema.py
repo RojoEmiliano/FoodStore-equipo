@@ -1,9 +1,9 @@
 from typing import Optional
 from decimal import Decimal
-from datetime import datetime
 from sqlmodel import SQLModel
 from pydantic import field_validator, ValidationInfo
 from .model import UnidadMedida
+from app.core.fechas import UtcDatetime
 
 
 class IngredienteBase(SQLModel):
@@ -51,11 +51,11 @@ class IngredienteUpdate(SQLModel):
 
 class IngredienteRead(IngredienteBase):
     id: int
-    created_at: datetime
-    updated_at: datetime
-    deleted_at: Optional[datetime] = None
+    created_at: UtcDatetime
+    updated_at: UtcDatetime
+    deleted_at: Optional[UtcDatetime] = None
 
 
 class IngredientePublic(IngredienteBase):
     id: int
-    deleted_at: Optional[datetime] = None
+    deleted_at: Optional[UtcDatetime] = None

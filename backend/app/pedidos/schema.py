@@ -1,9 +1,9 @@
 from typing import Optional, List
-from datetime import datetime
 from decimal import Decimal
 from pydantic import BaseModel, Field, ConfigDict
 from sqlmodel import SQLModel
 from ..direcciones.schema import DireccionPublic
+from app.core.fechas import UtcDatetime
 
 
 class HistorialEstadoPedidoPublic(BaseModel):
@@ -12,7 +12,7 @@ class HistorialEstadoPedidoPublic(BaseModel):
     estado_hacia: str
     usuario_id: Optional[int]
     motivo: Optional[str]
-    created_at: datetime
+    created_at: UtcDatetime
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -47,7 +47,7 @@ class DetallePedidoPublic(BaseModel):
     subtotal_snap: Decimal
     personalizacion: Optional[List[int]]
     personalizacion_snapshot: Optional[List[dict]] = None
-    created_at: datetime
+    created_at: UtcDatetime
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -66,8 +66,8 @@ class PedidoPublic(BaseModel):
     notas: Optional[str]
     detalles: List[DetallePedidoPublic]
     historial: List[HistorialEstadoPedidoPublic] = []
-    created_at: datetime
-    updated_at: datetime
+    created_at: UtcDatetime
+    updated_at: UtcDatetime
     external_reference: Optional[str] = None
 
     model_config = ConfigDict(from_attributes=True)

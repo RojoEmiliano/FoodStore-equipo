@@ -44,8 +44,10 @@ export default function CheckoutPage() {
         try {
           const pref = await crearPreferencia(pedido.id);
           window.location.href = pref.init_point;
-        } catch (err) {
-          setErrorMsg(err instanceof Error ? err.message : 'Error al iniciar el pago con Mercado Pago');
+        } catch {
+          // El pedido ya existe: se paga o se cancela desde su detalle.
+          vaciarCarrito();
+          navigate(`/mis-pedidos/${pedido.id}`, { state: { pagoFallido: true } });
         }
       } else {
         vaciarCarrito();
@@ -63,7 +65,7 @@ export default function CheckoutPage() {
   }
 
   const esEfectivo = formaPago === 'EFECTIVO';
-  const costoEnvio = esEfectivo ? 0 : COSTO_ENVIO;
+  const costoEnvio = !formaPago || esEfectivo ? 0 : COSTO_ENVIO;
   const sub = subtotal();
   const total = sub + costoEnvio;
 
@@ -205,7 +207,7 @@ export default function CheckoutPage() {
               </div>
               <div className="flex justify-between text-sm text-slate-600">
                 <span>Costo de envío</span>
-                <span>{costoEnvio === 0 ? 'Gratis' : `$${costoEnvio.toFixed(2)}`}</span>
+                <span>{!formaPago ? 'Elegí la forma de pago' : costoEnvio === 0 ? 'Gratis' : `$${costoEnvio.toFixed(2)}`}</span>
               </div>
               <div className="flex justify-between font-bold text-slate-800 text-base pt-1 border-t border-slate-100">
                 <span>Total</span>

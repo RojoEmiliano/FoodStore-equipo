@@ -258,7 +258,7 @@ def obtener_pedido(
     pedido = service.get_pedido_for_user(uow, pedido_id, current_user.id, roles)
     response = PedidoPublic.model_validate(pedido)
     if pedido.direccion_id:
-        dir_obj = uow.DireccionRepository.get_by_id(pedido.direccion_id, include_deleted=True)
+        dir_obj = uow.direcciones.get_by_id(pedido.direccion_id, include_deleted=True)
         if dir_obj:
             response.direccion = DireccionPublic.model_validate(dir_obj)
     return response

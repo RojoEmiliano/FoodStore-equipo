@@ -1,10 +1,10 @@
 from typing import Optional, List
 from decimal import Decimal
-from datetime import datetime
 from sqlmodel import SQLModel
 from pydantic import field_validator, computed_field, ConfigDict
 from ..categorias.schema import CategoriaRead, CategoriaPublic
 from ..ingredientes.schema import IngredienteRead, IngredientePublic
+from app.core.fechas import UtcDatetime
 
 
 class ProductoBase(SQLModel):
@@ -79,9 +79,9 @@ class ProductoRead(ProductoBase):
     id: int
     categorias: List[ProductoCategoriaRead] = []
     ingredientes: List[IngredienteConDetalles] = []
-    created_at: datetime
-    updated_at: datetime
-    deleted_at: Optional[datetime] = None
+    created_at: UtcDatetime
+    updated_at: UtcDatetime
+    deleted_at: Optional[UtcDatetime] = None
 
 
 class ProductoCategoriaPublic(SQLModel):
@@ -99,7 +99,7 @@ class ProductoPublic(ProductoBase):
     id: int
     categorias: List[ProductoCategoriaPublic] = []
     ingredientes: List[IngredienteConDetallesPublic] = []
-    deleted_at: Optional[datetime] = None
+    deleted_at: Optional[UtcDatetime] = None
 
     model_config = ConfigDict(from_attributes=True)
 

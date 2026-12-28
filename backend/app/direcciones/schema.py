@@ -1,6 +1,7 @@
 from typing import Optional
-from datetime import datetime
 from pydantic import BaseModel, Field, field_validator, ConfigDict
+
+from app.core.fechas import UtcDatetime
 
 
 class DireccionCreate(BaseModel):
@@ -75,8 +76,8 @@ class DireccionPublic(BaseModel):
     latitud: Optional[float] = None
     longitud: Optional[float] = None
     es_principal: bool
-    created_at: datetime
-    updated_at: datetime
-    deleted_at: Optional[datetime] = None
+    created_at: UtcDatetime
+    updated_at: UtcDatetime
+    deleted_at: Optional[UtcDatetime] = None
 
     model_config = ConfigDict(from_attributes=True)

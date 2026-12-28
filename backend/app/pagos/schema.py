@@ -1,7 +1,8 @@
 from typing import Optional
-from datetime import datetime
 from decimal import Decimal
 from pydantic import BaseModel, ConfigDict
+
+from app.core.fechas import UtcDatetime
 
 
 class PagoPublic(BaseModel):
@@ -16,8 +17,8 @@ class PagoPublic(BaseModel):
     mp_payment_id: Optional[int] = None
     mp_merchant_order_id: Optional[int] = None
     payment_method_id: Optional[str] = None
-    created_at: datetime
-    updated_at: datetime
+    created_at: UtcDatetime
+    updated_at: UtcDatetime
 
     model_config = ConfigDict(from_attributes=True)
 

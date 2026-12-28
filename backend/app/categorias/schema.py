@@ -1,6 +1,7 @@
 from typing import Optional, List
-from datetime import datetime
 from pydantic import BaseModel, Field, field_validator, ConfigDict
+
+from app.core.fechas import UtcDatetime
 
 class CategoriaBase(BaseModel):
     nombre: str = Field(..., min_length=1, max_length=100, description="Nombre de la categoría")
@@ -38,9 +39,9 @@ class CategoriaUpdate(BaseModel):
 
 class CategoriaRead(CategoriaBase):
     id: int
-    created_at: datetime
-    updated_at: datetime
-    deleted_at: Optional[datetime] = None
+    created_at: UtcDatetime
+    updated_at: UtcDatetime
+    deleted_at: Optional[UtcDatetime] = None
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -51,9 +52,9 @@ class CategoriaPublic(BaseModel):
     descripcion: Optional[str] = None
     parent_id: Optional[int] = None
     imagen_url: Optional[str] = None
-    created_at: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
-    deleted_at: Optional[datetime] = None
+    created_at: Optional[UtcDatetime] = None
+    updated_at: Optional[UtcDatetime] = None
+    deleted_at: Optional[UtcDatetime] = None
     subcategorias: List["CategoriaPublic"] = Field(default_factory=list)
     productos_count: Optional[int] = None
 
