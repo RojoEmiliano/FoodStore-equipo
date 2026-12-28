@@ -338,7 +338,7 @@ export default function EditProductoModal({ producto, isOpen, onClose, onSuccess
 
         {/* Columna derecha: ingredientes */}
         <div className="flex flex-col gap-3">
-          <p className="text-sm font-medium text-slate-700">Ingredientes</p>
+          <p className="text-sm font-medium text-slate-700">Ingredientes * <span className="font-normal text-slate-500">(al menos uno)</span></p>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
             <input
@@ -427,7 +427,7 @@ export default function EditProductoModal({ producto, isOpen, onClose, onSuccess
         </button>
         <button
           onClick={handleSubmit}
-          disabled={createMutation.isPending || updateMutation.isPending || form.ingredientes.length === 0}
+          disabled={createMutation.isPending || updateMutation.isPending}
           className="flex items-center gap-2 px-4 py-2 text-sm rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-medium disabled:opacity-50"
         >
           {(createMutation.isPending || updateMutation.isPending) && <Loader2 className="w-4 h-4 animate-spin" />}
